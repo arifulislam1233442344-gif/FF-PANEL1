@@ -1,0 +1,335 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF PANEL - Premium Mods</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', sans-serif;
+            padding-bottom: 70px;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        /* Modal Style */
+        #notice-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 350px;
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            border-top: 5px solid #ef4444;
+        }
+        .support-btn {
+            position: fixed;
+            right: 15px;
+            bottom: 85px;
+            background: #0088cc;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 50;
+            text-decoration: none;
+        }
+        .product-img-bg {
+            background: radial-gradient(circle, #333 0%, #000 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notice Modal -->
+    <div id="notice-modal">
+        <div class="modal-content animate-pulse">
+            <i class="fas fa-exclamation-triangle text-red-500 text-4xl mb-4"></i>
+            <h2 class="text-xl font-bold text-gray-800 mb-3">জরুরী নোটিশ!</h2>
+            <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                কেও পেনেল কিনার আগে টাকা পাঠানোর আগে অবশ্যই এডমিন এর সঙ্গে যোগাযোগ করে কিনুন, আর তা না করে পেনেল কিনলে টাকা ফেরত পাবেন না। ধন্যবাদ। <br>
+                <span class="font-bold text-red-600">আদেশ ক্রমে এডমিন</span>
+            </p>
+            <button onclick="closeNotice()" class="bg-red-500 text-white w-full py-2 rounded-lg font-bold">আমি বুঝেছি</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white p-3 sticky top-0 z-40 border-b border-gray-200">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+                <div class="bg-green-600 rounded-full p-1 w-10 h-10 flex items-center justify-center">
+                    <i class="fas fa-fire text-white"></i>
+                </div>
+                <span class="text-green-600 font-black text-lg tracking-tighter">FF PANEL</span>
+            </div>
+            
+            <div id="auth-section" class="flex gap-2">
+                <button onclick="switchTab('login')" class="text-xs font-bold text-green-700">LOGIN</button>
+                <button onclick="switchTab('register')" class="bg-green-600 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase shadow-sm">Sign Up</button>
+            </div>
+
+            <div id="user-section" class="hidden flex items-center gap-2" onclick="switchTab('profile')">
+                <span id="user-name-display" class="text-xs font-bold text-gray-700"></span>
+                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 border border-green-300">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto p-4">
+
+        <!-- Home Page -->
+        <div id="home" class="tab-content active">
+            <!-- Products Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="relative product-img-bg h-36 flex items-center justify-center">
+                        <img src="https://i.ibb.co.com/dwg50G5B/image.jpg" alt="Non Root Panel" class="h-28 object-contain">
+                        <div class="absolute bottom-0 w-full bg-cyan-500 text-white text-[9px] font-bold text-center py-0.5">NON ROOT</div>
+                    </div>
+                    <div class="p-3 text-center">
+                        <h3 class="text-[11px] font-bold text-gray-800 h-8 line-clamp-2">NON ROOT PREMIUM PANEL</h3>
+                        <p class="text-green-600 font-bold text-md mb-2">৳২০০.০০</p>
+                        <button onclick="openProduct('NON ROOT PREMIUM PANEL', '৳২০০')" class="w-full bg-green-600 text-white rounded-lg py-2 text-[10px] font-bold">🛒 Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 (Hg Cheats - Was Drip Client) -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="relative product-img-bg h-36 flex items-center justify-center">
+                        <img src="https://i.ibb.co.com/TMjsbRZM/image.jpg" alt="Hg Cheats" class="h-28 object-contain">
+                        <div class="absolute bottom-0 w-full bg-purple-600 text-white text-[9px] font-bold text-center py-0.5 uppercase">Root Only</div>
+                    </div>
+                    <div class="p-3 text-center">
+                        <h3 class="text-[11px] font-bold text-gray-800 h-8 line-clamp-2">Hg Cheats(Root/Non Root)</h3>
+                        <p class="text-green-600 font-bold text-md mb-2">৳১৯০.০০</p>
+                        <button onclick="openProduct('Hg Cheats (Root Only)', '৳১৯০')" class="w-full bg-green-600 text-white rounded-lg py-2 text-[10px] font-bold">🛒 Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="relative product-img-bg h-36 flex items-center justify-center">
+                        <img src="https://i.ibb.co.com/nMby4MQ4/image.jpg" alt="Root Only Premium" class="h-28 object-contain">
+                        <div class="absolute bottom-0 w-full bg-red-600 text-white text-[9px] font-bold text-center py-0.5 uppercase">Ultra VIP</div>
+                    </div>
+                    <div class="p-3 text-center">
+                        <h3 class="text-[11px] font-bold text-gray-800 h-8 line-clamp-2">ROOT ONLY PREMIUM</h3>
+                        <p class="text-green-600 font-bold text-md mb-2">৳৫৫০.০০</p>
+                        <button onclick="openProduct('ROOT ONLY PREMIUM', '৳৫৫০')" class="w-full bg-green-600 text-white rounded-lg py-2 text-[10px] font-bold">🛒 Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 (Pato Team - Was Hg Cheats) -->
+                <div class="bg-white rounded-2xl overflow-hidden card-shadow">
+                    <div class="relative product-img-bg h-36 flex items-center justify-center">
+                        <img src="https://i.ibb.co.com/60MQsGnK/image.jpg" alt="Pato Team" class="h-28 object-contain">
+                    </div>
+                    <div class="p-3 text-center">
+                        <h3 class="text-[11px] font-bold text-gray-800 h-8 line-clamp-2"> (Pato Team)</h3>
+                        <p class="text-green-600 font-bold text-md mb-2">৳১১০.০০</p>
+                        <button onclick="openProduct('পাথর টিম (Pato Team)', '৳১১০')" class="w-full bg-green-600 text-white rounded-lg py-2 text-[10px] font-bold">🛒 Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buy Section -->
+        <div id="buy-product" class="tab-content">
+            <!-- Contact Admin Notice -->
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-4 rounded-r-xl">
+                <div class="flex items-center gap-3">
+                    <i class="fab fa-whatsapp text-green-600 text-2xl"></i>
+                    <div>
+                        <p class="text-xs font-bold text-green-800">পেনেল কিনার আগে এডমিন এর সঙ্গে যোগাযোগ করুন-01804872988</p>
+                        <a href="https://wa.me/8801804872988" target="_blank" class="text-[10px] bg-green-600 text-white px-3 py-1 rounded-full inline-block mt-1">WhatsApp ID</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 card-shadow mb-4">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-black rounded-xl p-2 flex items-center justify-center">
+                        <img id="item-img" src="" class="h-full object-contain">
+                    </div>
+                    <div>
+                        <h2 id="item-name" class="font-bold text-sm text-gray-800"></h2>
+                        <p id="item-price" class="text-green-600 font-black text-lg leading-none"></p>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="bg-gray-50 rounded-xl p-4 border border-gray-100 mb-6">
+                    <h3 class="text-[10px] font-bold text-gray-400 uppercase mb-3 text-center">বিকাশ ও নগদ পেমেন্ট মেথড</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- BKASH -->
+                        <div class="bg-white p-3 rounded-xl border-2 border-pink-100 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://img.icons8.com/color/48/000000/bkash.png" alt="বিকাশ লোগো" class="w-10 h-10">
+                                <div>
+                                    <p class="text-[10px] font-bold text-pink-600 uppercase">বিকাশ (Personal)</p>
+                                    <p class="text-sm font-black text-gray-800 tracking-wider">01921-692562</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NAGAD -->
+                        <div class="bg-white p-3 rounded-xl border-2 border-orange-100 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://img.icons8.com/color/48/000000/nagad.png" alt="নগদ লোগো" class="w-10 h-10">
+                                <div>
+                                    <p class="text-[10px] font-bold text-orange-600 uppercase">নগদ (Send Money)</p>
+                                    <p class="text-sm font-black text-gray-800 tracking-wider">01804872988</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3 bg-red-50 rounded-lg border border-red-100">
+                        <p class="text-[10px] text-red-600 font-bold leading-tight text-center">
+                            ⚠️ টাকা পাঠানোর পর অবশ্যই এডমিনকে ট্রানজেকশন আইডি (Transaction ID) এবং পেমেন্টের স্ক্রিনশট দিন।
+                        </p>
+                    </div>
+                </div>
+                
+                <button onclick="payNow()" class="w-full bg-green-600 text-white py-4 rounded-2xl font-black text-sm shadow-lg shadow-green-100 flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    CONFIRM PAYMENT & CONTACT ADMIN
+                </button>
+            </div>
+        </div>
+
+        <!-- Other Tabs -->
+        <div id="profile" class="tab-content">
+             <div class="bg-white p-6 rounded-3xl card-shadow mb-4 text-center">
+                <div class="w-20 h-20 bg-green-600 rounded-full mx-auto mb-3 flex items-center justify-center text-white border-4 border-white shadow-lg">
+                    <i class="fas fa-user-secret text-3xl"></i>
+                </div>
+                <h2 id="user-name" class="text-xl font-bold">ব্যবহারকারী</h2>
+            </div>
+            <div class="bg-white rounded-3xl p-5 card-shadow">
+                <h3 class="font-bold text-sm mb-4 flex items-center gap-2">
+                    <i class="fas fa-history text-green-600"></i> ক্রয় করার ইতিহাস
+                </h3>
+                <div id="history-container" class="space-y-3">
+                    <p class="text-xs text-gray-400 text-center py-4">এখনও কিছু কেনা হয়নি।</p>
+                </div>
+                <button onclick="logout()" class="w-full mt-6 text-red-500 font-bold text-xs">LOGOUT ACCOUNT</button>
+            </div>
+        </div>
+
+        <div id="login" class="tab-content">
+            <div class="bg-white p-8 rounded-3xl card-shadow mt-4">
+                <h2 class="text-3xl font-black mb-8">লগইন করুন</h2>
+                <input id="l-email" type="email" placeholder="ইমেইল" class="w-full bg-gray-50 border-none rounded-xl p-4 text-sm mb-4">
+                <input id="l-pass" type="password" placeholder="পাসওয়ার্ড" class="w-full bg-gray-50 border-none rounded-xl p-4 text-sm mb-6">
+                <button onclick="login()" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold">সাবমিট</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Support Link -->
+    <a href="https://t.me/bigpremiumshot" target="_blank" class="support-btn">
+        <i class="fab fa-telegram-plane text-2xl"></i>
+    </a>
+
+    <!-- Nav -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-2 z-40">
+        <div class="max-w-md mx-auto flex justify-around">
+            <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center gap-1 active text-green-600" id="btn-home">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-[9px] font-bold">হোম</span>
+            </button>
+            <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center gap-1 text-gray-400" id="btn-profile">
+                <i class="fas fa-user-circle text-xl"></i>
+                <span class="text-[9px] font-bold">অ্যাকাউন্ট</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        let user = null;
+
+        function closeNotice() {
+            document.getElementById('notice-modal').style.display = 'none';
+        }
+
+        function switchTab(id) {
+            if(id === 'profile' && !user) id = 'login';
+            
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('text-green-600');
+                b.classList.add('text-gray-400');
+            });
+            if(id === 'home') document.getElementById('btn-home').classList.add('text-green-600');
+            if(id === 'profile' || id === 'login') document.getElementById('btn-profile').classList.add('text-green-600');
+            
+            window.scrollTo(0,0);
+        }
+
+        function openProduct(name, price) {
+            document.getElementById('item-name').innerText = name;
+            document.getElementById('item-price').innerText = price;
+            
+            let src = "https://i.ibb.co.com/dwg50G5B/image.jpg";
+            if(name.includes("Hg Cheats")) src = "https://i.ibb.co.com/TMjsbRZM/image.jpg";
+            if(name.includes("PREMIUM")) src = "https://i.ibb.co.com/nMby4MQ4/image.jpg";
+            if(name.includes("পাথর") || name.includes("Pato")) src = "https://i.ibb.co.com/60MQsGnK/image.jpg";
+            
+            document.getElementById('item-img').src = src;
+            switchTab('buy-product');
+        }
+
+        function login() {
+            let email = document.getElementById('l-email').value;
+            if(email) {
+                user = { name: email.split('@')[0] };
+                document.getElementById('user-section').classList.remove('hidden');
+                document.getElementById('user-name-display').innerText = user.name.toUpperCase();
+                document.getElementById('user-name').innerText = user.name.toUpperCase();
+                switchTab('home');
+            }
+        }
+
+        function payNow() {
+            window.open("https://wa.me/8801804872988", "_blank");
+        }
+
+        function logout() { location.reload(); }
+    </script>
+</body>
+</html>
+
+```
